@@ -4,3 +4,4 @@ API_ENDPOINTS = ["seasons", "circuits", "races", "constructors", "drivers",
                  "results", "qualifying","pitstops", "laps", "driverstandings",
                  "constructorstandings", "status",]
 
+LIMIT = 100
