@@ -16,14 +16,8 @@ def build_url(season:int, endpoint:str, constructor:str | None = None) -> str:
     return url
 
 
-def validate_endpoint(endpoint:str):
-    if endpoint not in config.API_ENDPOINTS:
-        raise ValueError(f"unknown endpoint: {endpoint!r}")
-    else:
-        pass
-
-
-def hit_api(url:str) -> dict:
+def fetch_json(url:str) -> dict:
+    """send http request to api and get json data"""
     headers = {"user-agent": "f1-data-analysis-app/0.0.1"}
     params = {"limit": 100, "offset": 0,}
     res = requests.get(url=url, params=params, headers = headers, timeout=5, )
@@ -36,7 +30,7 @@ def get_constructors(season:int) -> list:
     """get list of constructors according to the season user provided"""
 
     const_url = f"{config.BASE_URL}{season}/constructors/"
-    data = hit_api(url=const_url)
+    data = fetch_json(url=const_url)
     validate_data(data=data)
     const_table = data['MRData']['ConstructorTable']['Constructors'] # list of constructors dictionaries
     constructors = [constructor['constructorId'] for constructor in const_table]
@@ -53,10 +47,12 @@ def validate_constructor(season:int, constructor:str):
 def validate_data(data:dict):
     if data['MRData']['total'] == "0":
         raise ValueError(f"data not found. probably the season doesn't exist?")
-    else:
-        pass
-    
 
+
+def validate_endpoint(endpoint:str):
+    if endpoint not in config.API_ENDPOINTS:
+        raise ValueError(f"unknown endpoint: {endpoint!r}")
+    
 
 
 def main():
@@ -65,7 +61,7 @@ def main():
     endpoint = "qualifying"
     constructor = "Ferrari"
     url = build_url(season=season, endpoint=endpoint, constructor=constructor)
-    data = hit_api(url=url)
+    data = fetch_json(url=url)
     validate_data(data=data)
     print(data['MRData']['RaceTable']['Races'])
 
