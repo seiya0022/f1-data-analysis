@@ -104,22 +104,26 @@ def validate_endpoint(endpoint: str) -> None:
 def validate_data(data: dict) -> None:
     if data['MRData']['total'] == "0":
         raise ValueError("data not found. probably the season doesn't exist?")
-    else:
-        print(f"data count: {data['MRData']['total']}")
 
 
-def main():
-    season = 2023
-    endpoint = "qualifying"
-    constructor = None
+def fetch_data(season:int, endpoint:str, constructor:str | None) -> list[dict]:
+    """This function integrate all the functions in this page, fetch whole data through calling api."""
 
     season, endpoint, constructor = sanitize_input(season, endpoint, constructor)
     validate_user_input(season, endpoint, constructor)
     url = build_url(season, endpoint, constructor)
     data_book = fetch_all_pages(url)
     validate_data(data=data_book[0])
+    return data_book
+
+
+def main():
+    season = 2023
+    endpoint = "qualifying"
+    constructor = "Ferrari"
+
+    data_book = fetch_data(season, endpoint, constructor)
     print(data_book)
-    print(f"count of data_book pages: {len(data_book)}")
 
 
 if __name__ == "__main__":
