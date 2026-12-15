@@ -9,6 +9,15 @@
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "justMyCode": true
-        }
+        },
+        {
+            "name": "parser (module)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "f1_data_analysis.parsing",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
     ]
 }
