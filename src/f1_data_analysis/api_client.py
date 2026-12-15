@@ -1,4 +1,5 @@
 import requests
+import time
 from . import config
 
 
@@ -24,8 +25,21 @@ def fetch_json(url:str, limit:int=config.LIMIT, offset:int=0) -> dict:
 
 
 
-def get_pages():
-    pass
+def fetch_all_pages(url:str, limit:int=config.LIMIT) -> list[dict]:
+    """fetch all pages by calling api and return list of dictionaries"""
+
+    data = fetch_json(url=url, limit=limit)
+    total_data_count = int(data['MRData']['total'])
+    current_position = limit
+    data_book = [data]
+    while total_data_count > current_position:
+        time.sleep(config.SLEEP_TIME) # pause for short time to avoid rate limitation
+        page = fetch_json(url=url, limit=limit, offset=current_position)
+        data_book.append(page)
+        current_position += limit
+    return data_book
+
+
     
 ########### get constructors and seasons through calling api ###################
 
@@ -60,6 +74,7 @@ def sanitize_input(season:int, endpoint:str, constructor:str|None)-> tuple[int, 
         season = int(season)
 
     endpoint = endpoint.strip().lower()
+    
     if constructor:
         constructor = constructor.strip().lower()
     return season, endpoint, constructor
@@ -106,9 +121,11 @@ def main():
     season, endpoint, constructor = sanitize_input(season=season, endpoint=endpoint, constructor=constructor)
     validate_user_input(season=season, endpoint=endpoint, constructor=constructor)
     url = build_url(season=season, endpoint=endpoint, constructor=constructor)
-    data = fetch_json(url=url, limit=3)
-    validate_data(data=data)
-    print(data['MRData']['RaceTable']['Races'])
+    data_book = fetch_all_pages(url=url)
+    validate_data(data=data_book[0])
+    print(data_book)
+    print(f"count of data_book pages: {len(data_book)}")
+    
 
 if __name__ == "__main__":
     main()

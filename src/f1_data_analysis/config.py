@@ -5,3 +5,4 @@ API_ENDPOINTS = ["seasons", "circuits", "races", "constructors", "drivers",
                  "constructorstandings", "status",]
 
 LIMIT = 100
+SLEEP_TIME = 0.3
