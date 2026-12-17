@@ -6,3 +6,6 @@ API_ENDPOINTS = ["seasons", "circuits", "races", "constructors", "drivers",
 
 LIMIT = 100
 SLEEP_TIME = 0.3
+
+RACE_RESULTS_COLUMNS = ["Driver.driverId", "Driver.code", "season", "round", "raceName","grid",
+                        "position", "Constructor.constructorId", "status", "positionText", "Time.millis", "Time.time"]

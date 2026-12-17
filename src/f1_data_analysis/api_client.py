@@ -77,7 +77,7 @@ def sanitize_input(season: int, endpoint: str,
     return season, endpoint, constructor
 
 
-def validate_user_input(season, endpoint: str, constructor: str | None) -> None:
+def validate_input(season, endpoint: str, constructor: str | None) -> None:
     validate_season(season)
     validate_endpoint(endpoint)
     if constructor:
@@ -109,8 +109,6 @@ def validate_data(data: dict) -> None:
 def fetch_data(season:int, endpoint:str, constructor:str | None) -> list[dict]:
     """This function integrate all the functions in this page, fetch whole data through calling api."""
 
-    season, endpoint, constructor = sanitize_input(season, endpoint, constructor)
-    validate_user_input(season, endpoint, constructor)
     url = build_url(season, endpoint, constructor)
     data_book = fetch_all_pages(url)
     validate_data(data=data_book[0])
