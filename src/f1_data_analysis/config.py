@@ -7,5 +7,15 @@ API_ENDPOINTS = ["seasons", "circuits", "races", "constructors", "drivers",
 LIMIT = 100
 SLEEP_TIME = 0.3
 
-RACE_RESULTS_COLUMNS = ["Driver.driverId", "Driver.code", "season", "round", "raceName","grid",
-                        "position", "Constructor.constructorId", "status", "positionText", "Time.millis", "Time.time"]
+RACE_RESULTS_COLUMNS = {
+    "Driver.driverId": "driver_id", "Driver.code": "driver_code", "season":"season",
+    "round": "round","raceName": "race_name", "grid": "grid", "position": "position",
+    "Constructor.constructorId": "constructor","status": "status", "Time.millis": "time_ms"}
+
+QUALIFYING_RESULTS_COLUMNS = {
+    "position": "position", "Q1": "Q1", "Q2": "Q2", "Q3":"Q3",
+    "Driver.driverId": "driver_id", "Driver.code": "driver_code",
+    "Constructor.constructorId": "constructor", "season": "season", "round": "round", "raceName": "race_name"
+}
+
+DATATPYE_TABLE = {"position": int, "season": int, "round": int, "grid": int}
