@@ -18,4 +18,6 @@ QUALIFYING_RESULTS_COLUMNS = {
     "Constructor.constructorId": "constructor", "season": "season", "round": "round", "raceName": "race_name"
 }
 
-DATATPYE_TABLE = {"position": int, "season": int, "round": int, "grid": int}
+DATATYPE_TABLE_RESULTS = {"position": int, "season": int, "round": int, "grid": int}
+
+DATATYPE_TABLE_QUALIFYING = {"position": int, "season": int, "round": int}
