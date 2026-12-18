@@ -33,8 +33,12 @@ poetry run ruff format src/
 poetry run pytest
 ```
 
+## Future feature to develop
+[ ] catching: once obtain data from api, cache the data and don't have to call the API repeatedly.
+[ ] introduce original error type to provide more precise and understandable error messages.
+[ ] transform time information into numeric
 
-## Future work
+## Future work I want to analyze from the F1-api data
 - Pitstop analysis
 - Sprint race comparison
 - Wet race performance analysis
