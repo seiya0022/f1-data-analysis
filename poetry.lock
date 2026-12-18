@@ -472,18 +472,6 @@ timezone = ["pytz (>=2020.1)"]
 xml = ["lxml (>=6.0.0)"]
 
 [[package]]
-name = "pathlib"
-version = "1.0.1"
-description = "Object-oriented filesystem paths"
-optional = false
-python-versions = "*"
-groups = ["main"]
-files = [
-    {file = "pathlib-1.0.1-py3-none-any.whl", hash = "sha256:f35f95ab8b0f59e6d354090350b44a80a80635d22efdedfa84c7ad1cf0a74147"},
-    {file = "pathlib-1.0.1.tar.gz", hash = "sha256:6940718dfc3eff4258203ad5021090933e5c04707d5ca8cc9e73c94a7894ea9f"},
-]
-
-[[package]]
 name = "python-dateutil"
 version = "4.0.0"
 description = "Extensions to the standard Python datetime module"
@@ -581,4 +569,4 @@ zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11"
-content-hash = "ca7cd5d4e3cffcd453e5e78c70b4b4aaaa6cb7841607b89b1379d7b346b0627a"
+content-hash = "5fa714f5afce343f1c663ceccffc54ecae178ea449dd51da91d5c8b15c9171b4"
