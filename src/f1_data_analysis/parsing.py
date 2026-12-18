@@ -4,12 +4,13 @@ from . import api_client
 from . import config
 
 
-def get_races(data_book: list[dict]) -> list[dict]:
-
+def extract_races(data_pages: list[dict]) -> list[dict]:
+    """data_pages stores data from API as a list of dictionary. This function unpack pages into list
+    """
+    
     races = []
-    for page in data_book:
-        races_in_page = page["MRData"]["RaceTable"]["Races"]
-        races.extend(races_in_page)
+    for race in data_pages:
+        races.extend(race["MRData"]["RaceTable"]["Races"])
     return races
 
 

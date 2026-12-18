@@ -32,24 +32,24 @@ def fetch_all_pages(url: str, limit: int = config.LIMIT) -> list[dict]:
     data = fetch_json(url, limit)
     total_data_count = int(data['MRData']['total'])
     current_position = limit
-    data_book = [data]
+    data_pages = [data]
     while total_data_count > current_position:
         time.sleep(config.SLEEP_TIME)  # pause for short time to avoid rate limitation
         page = fetch_json(url, limit, offset=current_position)
-        data_book.append(page)
+        data_pages.append(page)
         current_position += limit
-    return data_book
+    return data_pages
 
 
 def get_constructors(season: int) -> list[str]:
     """Get list of constructors according to the season user provided."""
 
-    const_url = f"{config.BASE_URL}{season}/constructors/"
-    data = fetch_json(url=const_url)
+    constructor_url = f"{config.BASE_URL}{season}/constructors/"
+    data = fetch_json(url=constructor_url)
     validate_data(data)
     # create list of constructors dictionaries
-    const_list = data['MRData']['ConstructorTable']['Constructors']
-    constructors = [constructor['constructorId'] for constructor in const_list]
+    constructor_list = data['MRData']['ConstructorTable']['Constructors']
+    constructors = [constructor['constructorId'] for constructor in constructor_list]
     return constructors
 
 
@@ -107,12 +107,12 @@ def validate_data(data: dict) -> None:
 
 
 def fetch_data(season:int, endpoint:str, constructor:str | None) -> list[dict]:
-    """This function integrate all the functions in this page, fetch whole data through calling api."""
+    """This function fetch whole data through calling api."""
 
     url = build_url(season, endpoint, constructor)
-    data_book = fetch_all_pages(url)
-    validate_data(data=data_book[0])
-    return data_book
+    data_pages = fetch_all_pages(url)
+    validate_data(data=data_pages[0])
+    return data_pages
 
 
 def main():
@@ -120,8 +120,8 @@ def main():
     endpoint = "qualifying"
     constructor = "Ferrari"
 
-    data_book = fetch_data(season, endpoint, constructor)
-    print(data_book)
+    data_pages = fetch_data(season, endpoint, constructor)
+    print(data_pages)
 
 
 if __name__ == "__main__":
