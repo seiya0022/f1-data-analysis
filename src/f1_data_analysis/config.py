@@ -8,14 +8,17 @@ LIMIT = 100
 SLEEP_TIME = 0.3
 
 RACE_RESULTS_COLUMNS = {
-    "Driver.driverId": "driver_id", "Driver.code": "driver_code", "season":"season",
-    "round": "round","raceName": "race_name", "grid": "grid", "position": "position",
-    "Constructor.constructorId": "constructor","status": "status", "Time.millis": "time_ms"}
+    "Driver.driverId": "driver_id", "Driver.code": "driver_code", "season": "season",
+    "round": "round", "raceName": "race_name", "grid": "grid", "position": "position",
+    "Constructor.constructorId": "constructor","status": "status", 
+    "Time.millis": "time_ms"
+}
 
 QUALIFYING_RESULTS_COLUMNS = {
-    "position": "position", "Q1": "Q1", "Q2": "Q2", "Q3":"Q3",
+    "position": "position", "Q1": "q1", "Q2": "q2", "Q3":"q3",
     "Driver.driverId": "driver_id", "Driver.code": "driver_code",
-    "Constructor.constructorId": "constructor", "season": "season", "round": "round", "raceName": "race_name"
+    "Constructor.constructorId": "constructor", "season": "season",
+    "round": "round", "raceName": "race_name"
 }
 
 DATATYPE_TABLE_RESULTS = {"position": int, "season": int, "round": int, "grid": int}
