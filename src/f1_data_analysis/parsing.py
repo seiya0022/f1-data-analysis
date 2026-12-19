@@ -12,6 +12,16 @@ def extract_races(data_pages: list[dict]) -> list[dict]:
     return races
 
 
+def laptime_to_seconds(lap_time:str) -> float:
+    """Convert the given lap_time into seconds float. If the nan or empty data, return nan"""
+
+    if pd.isna(lap_time) or lap_time.strip() == "":
+        return float("nan")
+    minutes, seconds = lap_time.strip().split(":")
+    time_in_sec = int(minutes) * 60 + float(seconds)
+    return time_in_sec
+
+
 def parse_race_results(races: list[dict]) -> pd.DataFrame:
     """Parse race results into a DataFrame."""
 
@@ -26,16 +36,22 @@ def parse_race_results(races: list[dict]) -> pd.DataFrame:
 
 
 def parse_qualifying_results(qualifying: list[dict]) -> pd.DataFrame:
-    """If user wants to parse qualifying results from list of dictionaries into pandas dataframe, use this function"""
+    """Parse qualifying results into a DataFrame."""
 
-    raw_df = pd.json_normalize(data=qualifying, record_path=["QualifyingResults"], meta=["season","round" ,"raceName"])
-    qualifying_results = raw_df[config.QUALIFYING_RESULTS_COLUMNS.keys()].rename(columns=config.QUALIFYING_RESULTS_COLUMNS).astype(config.DATATYPE_TABLE_QUALIFYING)
+    raw_df = pd.json_normalize(data=qualifying, record_path=["QualifyingResults"],
+                               meta=["season","round" ,"raceName"])
+    qualifying_results = (
+        raw_df[config.QUALIFYING_RESULTS_COLUMNS.keys()]
+        .rename(columns=config.QUALIFYING_RESULTS_COLUMNS)
+        .astype(config.DATATYPE_TABLE_QUALIFYING)
+    )
+    qualifying_results[["q1", "q2", "q3"]] = qualifying_results[["q1", "q2", "q3"]].map(laptime_to_seconds)
     return qualifying_results
 
 
 def main():
     season = 2025
-    endpoint = "results"
+    endpoint = "qualifying"
     constructor = None
     season, endpoint, constructor = api_client.sanitize_input(season, endpoint, constructor)
     api_client.validate_input(season, endpoint, constructor)
