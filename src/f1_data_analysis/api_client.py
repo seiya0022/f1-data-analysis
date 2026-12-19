@@ -30,7 +30,7 @@ def fetch_all_pages(url: str, limit: int = config.LIMIT) -> list[dict]:
     """fetch all pages by calling api and return list of dictionaries"""
 
     data = fetch_json(url, limit)
-    total_data_count = int(data['MRData']['total'])
+    total_data_count = int(data["MRData"]["total"])
     current_position = limit
     data_pages = [data]
     while total_data_count > current_position:
@@ -48,8 +48,8 @@ def get_constructors(season: int) -> list[str]:
     data = fetch_json(url=constructor_url)
     validate_data(data)
     # create list of constructors dictionaries
-    constructor_list = data['MRData']['ConstructorTable']['Constructors']
-    constructors = [constructor['constructorId'] for constructor in constructor_list]
+    constructor_list = data["MRData"]["ConstructorTable"]["Constructors"]
+    constructors = [constructor["constructorId"] for constructor in constructor_list]
     return constructors
 
 
@@ -64,8 +64,9 @@ def get_seasons() -> list[int]:
     return seasons
 
 
-def sanitize_input(season: int, endpoint: str,
-                   constructor: str | None)-> tuple [int, str, str | None]:
+def sanitize_input(
+    season: int, endpoint: str, constructor: str | None
+) -> tuple[int, str, str | None]:
     if isinstance(season, str):
         season = season.strip()
         season = int(season)
@@ -102,11 +103,11 @@ def validate_endpoint(endpoint: str) -> None:
 
 
 def validate_data(data: dict) -> None:
-    if data['MRData']['total'] == "0":
+    if data["MRData"]["total"] == "0":
         raise ValueError("data not found. probably the season doesn't exist?")
 
 
-def fetch_data(season:int, endpoint:str, constructor:str | None) -> list[dict]:
+def fetch_data(season: int, endpoint: str, constructor: str | None) -> list[dict]:
     """This function fetch whole data through calling api."""
 
     url = build_url(season, endpoint, constructor)
