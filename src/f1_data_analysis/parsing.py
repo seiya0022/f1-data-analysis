@@ -15,15 +15,27 @@ def extract_races(data_pages: list[dict]) -> list[dict]:
     return races
 
 
-def laptime_to_seconds(lap_time: str) -> float:
-    """Convert the given lap_time into seconds float.
+def laptime_to_seconds(laptime: str) -> float:
+    """Convert the given laptime into seconds float.
     Return NaN if the value is missing or empty."""
 
-    if pd.isna(lap_time) or lap_time.strip() == "":
+    if pd.isna(laptime) or laptime.strip() == "":
         return float("nan")
-    minutes, seconds = lap_time.strip().split(":")
-    time_in_sec = int(minutes) * 60 + float(seconds)
-    return time_in_sec
+    minutes, seconds = laptime.strip().split(":")
+    minutes = int(minutes)
+    seconds = float(seconds)
+    if not config.LAPTIME_MINUTES_MIN <= minutes < config.LAPTIME_MINUTES_MAX:
+        raise ValueError(
+            f"Invalid format of time: {laptime}. minutes: {minutes} is expected to be "
+            f"{config.LAPTIME_MINUTES_MIN} <= minutes < {config.LAPTIME_MINUTES_MAX}"
+        )
+    if not config.LAPTIME_SECONDS_MIN <= seconds < config.LAPTIME_SECONDS_MAX:
+        raise ValueError(
+            f"Invalid format of time: {laptime}. seconds: {seconds} is expected to be "
+            f"{config.LAPTIME_SECONDS_MIN} <= seconds < {config.LAPTIME_SECONDS_MAX}"
+        )
+    laptime_in_sec = minutes * 60 + seconds
+    return laptime_in_sec
 
 
 def parse_race_results(races: list[dict]) -> pd.DataFrame:

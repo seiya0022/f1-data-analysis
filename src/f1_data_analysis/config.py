@@ -47,3 +47,8 @@ QUALIFYING_RESULTS_COLUMNS = {
 DATATYPE_TABLE_RESULTS = {"position": int, "season": int, "round": int, "grid": int}
 
 DATATYPE_TABLE_QUALIFYING = {"position": int, "season": int, "round": int}
+
+LAPTIME_MINUTES_MIN = 0
+LAPTIME_MINUTES_MAX = 5
+LAPTIME_SECONDS_MIN = 0
+LAPTIME_SECONDS_MAX = 60
