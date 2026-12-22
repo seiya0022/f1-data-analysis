@@ -3,6 +3,12 @@ project for data analysis, getting data from jolpica-f1 api and visualise
 
 ### 1. Qualify team mate analysis
 
+### Compare time difference
+When it comes to compare time difference between team mates, I decided to compare
+time on the last session that both drivers attended. This is because we can compare 
+the pure difference of the drivers without the effect of surcuit conditions, weather and so on.
+Also the final position of the qualifying is compared between the team mates.
+
 ### 2. Race result analysis
 
 ### 3. xxxx
@@ -36,10 +42,12 @@ poetry run pytest -v
 ```
 
 ## Future feature to develop
-[ ] catching: once obtain data from api, cache the data and don't have to call the API repeatedly.
-[ ] introduce original error type to provide more precise and understandable error messages.
-[ ] transform time information into numeric.
-[ ] Introduce `pytest.raise(ValueError, match=...)` and devide format errors and range errors. 
+- [ ] catching: once obtain data from api, cache the data and don't have to call the API repeatedly.
+- [ ] introduce original error type to provide more precise and understandable error messages.
+- [x] Transform time information into numeric.
+- [ ] Enable multiple constructors qualifying results comparison.
+- [ ] Introduce `pytest.raise(ValueError, match=...)` and devide format errors and range errors.
+- [ ] Switch plotly to generate figures to make the products more interactive and appealing. 
 
 ## Future work I want to analyze from the F1-api data
 - Pitstop analysis
