@@ -28,6 +28,7 @@ RACE_RESULTS_COLUMNS = {
     "position": "position",
     "Constructor.constructorId": "constructor",
     "status": "status",
+    "Time.time": "time_str",
     "Time.millis": "time_ms",
 }
 

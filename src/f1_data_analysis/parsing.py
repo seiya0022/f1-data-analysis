@@ -1,6 +1,6 @@
 import pandas as pd
 
-from . import api_client, config
+from . import config
 
 
 def extract_races(data_pages: list[dict]) -> list[dict]:
@@ -70,28 +70,3 @@ def parse_qualifying_results(qualifying: list[dict]) -> pd.DataFrame:
         laptime_to_seconds
     )
     return qualifying_results
-
-
-def main():
-    season = 2025
-    endpoint = "qualifying"
-    constructor = None
-    season, endpoint, constructor = api_client.sanitize_input(
-        season, endpoint, constructor
-    )
-    api_client.validate_input(season, endpoint, constructor)
-    data_pages = api_client.fetch_data(season, endpoint, constructor=None)
-
-    if endpoint == "results":
-        races = extract_races(data_pages)
-        results = parse_race_results(races)
-
-    elif endpoint == "qualifying":
-        qualifying = extract_races(data_pages)
-        results = parse_qualifying_results(qualifying)
-
-    results.info()
-
-
-if __name__ == "__main__":
-    main()
