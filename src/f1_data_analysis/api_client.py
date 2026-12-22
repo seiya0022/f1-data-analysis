@@ -5,13 +5,10 @@ import requests
 from . import config
 
 
-def build_url(season: int, endpoint: str, constructor: str | None = None) -> str:
-    """build url for API request based on the f1 season and constructor user provided"""
+def build_url(season: int, endpoint: str) -> str:
+    """build url for API request based on the f1 season user provided"""
 
-    if constructor:
-        url = f"{config.BASE_URL}{season}/constructors/{constructor}/{endpoint}/"
-    else:
-        url = f"{config.BASE_URL}{season}/{endpoint}/"
+    url = f"{config.BASE_URL}{season}/{endpoint}/"
     return url
 
 
@@ -41,18 +38,6 @@ def fetch_all_pages(url: str, limit: int = config.LIMIT) -> list[dict]:
     return data_pages
 
 
-def get_constructors(season: int) -> list[str]:
-    """Get list of constructors according to the season user provided."""
-
-    constructor_url = f"{config.BASE_URL}{season}/constructors/"
-    data = fetch_json(url=constructor_url)
-    validate_data(data)
-    # create list of constructors dictionaries
-    constructor_list = data["MRData"]["ConstructorTable"]["Constructors"]
-    constructors = [constructor["constructorId"] for constructor in constructor_list]
-    return constructors
-
-
 def get_seasons() -> list[int]:
     """Get list of seasons."""
 
@@ -78,23 +63,15 @@ def sanitize_input(
     return season, endpoint, constructor
 
 
-def validate_input(season, endpoint: str, constructor: str | None) -> None:
+def validate_input(season, endpoint: str) -> None:
     validate_season(season)
     validate_endpoint(endpoint)
-    if constructor:
-        validate_constructor(season, constructor)
 
 
 def validate_season(season: int) -> None:
     seasons = get_seasons()
     if season not in seasons:
         raise ValueError(f"the season: {season} which user provided doesn't exist")
-
-
-def validate_constructor(season: int, constructor: str) -> None:
-    constructors = get_constructors(season)
-    if constructor not in constructors:
-        raise ValueError(f"unknown constructor for the season: {constructor!r}")
 
 
 def validate_endpoint(endpoint: str) -> None:
@@ -107,23 +84,10 @@ def validate_data(data: dict) -> None:
         raise ValueError("data not found. probably the season doesn't exist?")
 
 
-def fetch_data(season: int, endpoint: str, constructor: str | None) -> list[dict]:
+def fetch_data(season: int, endpoint: str) -> list[dict]:
     """This function fetch whole data through calling api."""
 
-    url = build_url(season, endpoint, constructor)
+    url = build_url(season, endpoint)
     data_pages = fetch_all_pages(url)
     validate_data(data=data_pages[0])
     return data_pages
-
-
-def main():
-    season = 2023
-    endpoint = "qualifying"
-    constructor = "Ferrari"
-
-    data_pages = fetch_data(season, endpoint, constructor)
-    print(data_pages)
-
-
-if __name__ == "__main__":
-    main()
