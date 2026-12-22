@@ -19,5 +19,32 @@
             "console": "integratedTerminal",
             "justMyCode": true
         },
+        {
+            "name": "analyzer (module)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "f1_data_analysis.analysis",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "visualizer (module)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "f1_data_analysis.plotting",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "cli (module)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "f1_data_analysis.cli",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
     ]
 }
