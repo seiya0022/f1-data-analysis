@@ -49,7 +49,8 @@ poetry run pytest -v
 - [ ] catching: once obtain data from api, cache the data and don't have to call the API repeatedly.
 - [ ] introduce original error type to provide more precise and understandable error messages.
 - [x] Transform time information into numeric.
-- [ ] Enable multiple constructors qualifying results comparison.
+- [x] Enable multiple constructors qualifying results comparison.
+- [ ] Race results comparison.
 - [ ] Introduce `pytest.raise(ValueError, match=...)` and devide format errors and range errors.
 - [ ] Switch plotly to generate figures to make the products more interactive and appealing. 
 
