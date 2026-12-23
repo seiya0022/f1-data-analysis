@@ -1,17 +1,18 @@
 import pandas as pd
 
 
-def filter_by_constructor(
-    results: pd.DataFrame, constructor: str | None
+def filter_by_constructors(
+    results: pd.DataFrame, constructors: list[str] | None
 ) -> pd.DataFrame:
-    if constructor is None:
+    if constructors is None:
         return results
-    constructors = sorted(results["constructor"].unique())
-    if constructor not in constructors:
+    all_constructors = set(results["constructor"])
+    if not set(constructors) <= all_constructors:
+        unmatch_constructors = sorted(set(constructors) - all_constructors)
         raise ValueError(
-            f"constructor: {constructor} doesn't exist. "
-            f"choose constructor from {constructors}"
+            f"constructor: {unmatch_constructors} doesn't exist. "
+            f"choose constructor from {sorted(all_constructors)}"
         )
 
-    results_by_constructor = results[results["constructor"] == constructor]
-    return results_by_constructor
+    results_by_constructors = results[results["constructor"].isin(constructors)]
+    return results_by_constructors

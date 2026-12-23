@@ -2,8 +2,12 @@
 project for data analysis, getting data from jolpica-f1 api and visualise
 
 ### 1. Qualify team mate analysis
+#### Compare positions between team mates
+User will provide list of constructor(s) to compare team mates in the constructor(s).
+Although user supposed to provide only one constructor name, multiple constructors name can be also
+provided by users and plot the drivers positions together.
 
-### Compare time difference
+#### Compare time difference
 When it comes to compare time difference between team mates, I decided to compare
 time on the last session that both drivers attended. This is because we can compare 
 the pure difference of the drivers without the effect of surcuit conditions, weather and so on.
