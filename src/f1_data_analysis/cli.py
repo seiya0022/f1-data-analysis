@@ -4,9 +4,9 @@ from . import analysis, api_client, parsing, plotting
 def main():
     season = 2026
     endpoint = "qualifying"
-    constructors = ["ferrari", "red_bull"]
-    season, endpoint, constructors = api_client.sanitize_input(
-        season, endpoint, constructors
+    constructors = ["ferrari", "red bull"]
+    endpoint, constructors = api_client.sanitize_input(
+    endpoint, constructors
     )
     api_client.validate_input(season, endpoint)
     data_pages = api_client.fetch_data(season, endpoint)

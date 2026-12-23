@@ -39,8 +39,9 @@ RESULTS_FERRARI_MCLAREN = {
 def test_filter_by_constructors_valid(constructors, expected):
     results = pd.DataFrame(RESULTS)
     df_expected = pd.DataFrame(expected).reset_index(drop=True)
-    results_by_constructors = filter_by_constructors(
-        results, constructors).reset_index(drop=True)
+    results_by_constructors = filter_by_constructors(results, constructors).reset_index(
+        drop=True
+    )
     pd.testing.assert_frame_equal(results_by_constructors, df_expected)
 
 
@@ -51,11 +52,10 @@ def test_filter_by_constructors_none():
     pd.testing.assert_frame_equal(results_by_all, results)
 
 
-@pytest.mark.parametrize("constructors", [["redbull"],
-                                          [""],
-                                          ["maclaren"],
-                                          ["ferrari", ""],
-                                          ["maclaren", "ferrarrii"]])
+@pytest.mark.parametrize(
+    "constructors",
+    [["redbull"], [""], ["maclaren"], ["ferrari", ""], ["maclaren", "ferrarrii"]],
+)
 def test_filter_by_constructors_invalid_raises(constructors):
     results = pd.DataFrame(RESULTS)
     with pytest.raises(ValueError):
