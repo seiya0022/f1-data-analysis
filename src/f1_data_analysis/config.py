@@ -15,6 +15,8 @@ API_ENDPOINTS = [
     "status",
 ]
 
+SESSION_TO_ENDPOINT = {"race": "results", "qualifying": "qualifying"}
+
 LIMIT = 100
 SLEEP_TIME = 0.3
 
