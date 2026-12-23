@@ -50,17 +50,18 @@ def get_seasons() -> list[int]:
 
 
 def sanitize_input(
-    season: int, endpoint: str, constructors: list[str] | None
-) -> tuple[int, str, list[str] | None]:
-    if isinstance(season, str):
-        season = season.strip()
-        season = int(season)
+    endpoint: str, constructors: list[str] | None
+) -> tuple[str, list[str] | None]:
 
     endpoint = endpoint.strip().lower()
 
     if constructors:
-        constructors = [constructor.strip().lower() for constructor in constructors]
-    return season, endpoint, constructors
+        constructors = [(constructor
+                         .strip()
+                         .lower()
+                         .replace(" ", "_")
+                         ) for constructor in constructors]
+    return endpoint, constructors
 
 
 def validate_input(season, endpoint: str) -> None:
