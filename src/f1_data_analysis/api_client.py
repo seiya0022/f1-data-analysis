@@ -56,11 +56,10 @@ def sanitize_input(
     endpoint = endpoint.strip().lower()
 
     if constructors:
-        constructors = [(constructor
-                         .strip()
-                         .lower()
-                         .replace(" ", "_")
-                         ) for constructor in constructors]
+        constructors = [
+            (constructor.strip().lower().replace(" ", "_").replace("-", "_"))
+            for constructor in constructors
+        ]
     return endpoint, constructors
 
 

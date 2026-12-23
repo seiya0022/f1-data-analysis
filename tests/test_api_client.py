@@ -19,7 +19,8 @@ def test_sanitize_endpoint(endpoint, expected):
     "constructors, expected",
     [
         ([" Ferrari "], ["ferrari"]),
-        (["Red Bull"], ["red_bull"]),
+        ([" Red Bull "], ["red_bull"]),
+        (["  AStoN-maRTIn  "], ["aston_martin"]),
         (["  RED BULL ", "  McLaren  "], ["red_bull", "mclaren"]),
         (None, None),
     ],
