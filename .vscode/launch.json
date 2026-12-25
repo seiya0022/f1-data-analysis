@@ -2,49 +2,14 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "api_client (module)",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "f1_data_analysis.api_client",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal",
-            "justMyCode": true
-        },
-        {
-            "name": "parser (module)",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "f1_data_analysis.parsing",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal",
-            "justMyCode": true
-        },
-        {
-            "name": "analyzer (module)",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "f1_data_analysis.analysis",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal",
-            "justMyCode": true
-        },
-        {
-            "name": "visualizer (module)",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "f1_data_analysis.plotting",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal",
-            "justMyCode": true
-        },
-        {
             "name": "cli (module)",
             "type": "debugpy",
             "request": "launch",
             "module": "f1_data_analysis.cli",
+            "args": ["2026", "ferrari", "--session", "race", "--quiet"],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "justMyCode": true
-        },
+        }
     ]
 }
