@@ -29,7 +29,8 @@ def normalize_constructor(constructor: str) -> str:
     return constructor
 
 
-def print_summary(summary: pd.DataFrame, season: int, session: str, constructor: str):
+def print_summary(summary: pd.DataFrame, season: int,
+                  session: str, constructor: str, sub_drivers: list[str]) -> None:
     a, b = summary.index
     print("\n")
     print(f"{constructor} {session} teammate battle summary in {season}")
@@ -42,6 +43,8 @@ def print_summary(summary: pd.DataFrame, season: int, session: str, constructor:
     summary = summary.drop(columns="win_count").round(2)
     print(summary.to_string())
     print("============================================================")
+    if sub_drivers:
+        print(f"Not compared: {', '.join(sub_drivers)}")
 
 
 def main():
@@ -64,12 +67,12 @@ def main():
         results = parsing.parse_qualifying_results(races)
 
     results = analysis.filter_by_constructors(results, [constructor])
-    summary, positions, drivers = analysis.summarize_positions(results)
+    summary, positions, drivers, sub_drivers = analysis.summarize_positions(results)
     plotting.plot_position(results, season, session, constructor, args.quiet)
     plotting.plot_position_gap(
         positions, session, season, constructor, drivers, args.quiet
     )
-    print_summary(summary, season, session, constructor)
+    print_summary(summary, season, session, constructor, sub_drivers)
     print("Analysis End")
 
 

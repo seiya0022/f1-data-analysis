@@ -18,7 +18,7 @@ def filter_by_constructors(
     return results_by_constructors
 
 
-def remove_unfinished_positions(race_results: pd.DataFrame):
+def remove_unfinished_positions(race_results: pd.DataFrame) -> pd.DataFrame:
     status_to_keep = ["Finished", "Lapped"]
     race_results = race_results[race_results["status"].isin(status_to_keep)]
     return race_results
@@ -26,11 +26,12 @@ def remove_unfinished_positions(race_results: pd.DataFrame):
 
 def summarize_positions(
     results: pd.DataFrame,
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.Index]:
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Index, list[str] | None]:
     positions = results.pivot(
         columns="driver_id", index=["round", "race_name"], values="position"
     )
     drivers = positions.count().nlargest(2).index
+    sub_drivers = sorted(set(results["driver_id"]) - set(drivers))
     positions["position_gap"] = positions[drivers[0]] - positions[drivers[1]]
     mean_position = positions[drivers].mean()
     count_races = positions[drivers].count()
@@ -48,4 +49,4 @@ def summarize_positions(
     if "gained_position" in results.columns:
         gained_position = results.groupby("driver_id")["gained_position"].mean()
         summary["ave_gained_position"] = gained_position
-    return summary, positions, drivers
+    return summary, positions, drivers, sub_drivers
