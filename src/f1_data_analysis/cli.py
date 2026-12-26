@@ -29,8 +29,13 @@ def normalize_constructor(constructor: str) -> str:
     return constructor
 
 
-def print_summary(summary: pd.DataFrame, season: int,
-                  session: str, constructor: str, sub_drivers: list[str]) -> None:
+def print_summary(
+    summary: pd.DataFrame,
+    season: int,
+    session: str,
+    constructor: str,
+    sub_drivers: list[str],
+) -> None:
     a, b = summary.index
     print("\n")
     print(f"{constructor} {session} teammate battle summary in {season}")
