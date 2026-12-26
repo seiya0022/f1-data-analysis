@@ -4,6 +4,7 @@ import pytest
 from f1_data_analysis.analysis import (
     filter_by_constructors,
     remove_unfinished_positions,
+    summarize_positions,
 )
 
 
@@ -122,3 +123,50 @@ def test_remove_unfinished_positions():
         drop=True
     )
     pd.testing.assert_frame_equal(race_results_removed, expected)
+
+RESULTS_TO_SUMMARIZE_QUALIFYING = {
+    "round": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5],
+    "race_name": ["r1", "r1", "r2", "r2", "r3", "r3", "r4", "r4", "r5", "r5"],
+    "driver_id": ["b", "c", "b", "c", "b", "c", "b", "c", "a", "c"],
+    "constructor": ["ferrari"] * 10,
+    "position": [3, 4, float("nan"), 4, 5, 6, 7, 8, 15, 13],
+}
+
+QUALIFYING_SUMMARY_EXPECTED = {
+    "ave_position": [7.0, 5.0],
+    "race_count": [5, 3],
+    "win_count": [0, 3],
+}
+
+SUMMARY_INDEX_EXPECTED = ["c", "b"]
+
+RESULTS_TO_SUMMARIZE_RACE = {
+    "round": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5],
+    "race_name": ["r1", "r1", "r2", "r2", "r3", "r3", "r4", "r4", "r5", "r5"],
+    "driver_id": ["b", "c", "b", "c", "b", "c", "b", "c", "a", "c"],
+    "constructor": ["ferrari"] * 10,
+    "position": [3, 4, float("nan"), 4, 5, 6, 7, 8, 15, 13],
+    "grid":     [2, 3, 4, 5, 6, 7, 7, 19, 10, 11],
+}
+
+RACE_SUMMARY_EXPECTED = {
+    "ave_position": [7.0, 5.0],
+    "race_count": [5, 3],
+    "win_count": [0, 3],
+    "ave_gained_position": [2.0 , 0.0],
+}
+
+def test_summarize_positions_qualifying():
+    results = pd.DataFrame(RESULTS_TO_SUMMARIZE_QUALIFYING)
+    summary_expected = pd.DataFrame(data=QUALIFYING_SUMMARY_EXPECTED,
+                                    index=SUMMARY_INDEX_EXPECTED)
+    summary, _, _, _ = summarize_positions(results, session="qualifying")
+    pd.testing.assert_frame_equal(summary, summary_expected)
+
+
+def test_summarize_positions_race():
+    results = pd.DataFrame(RESULTS_TO_SUMMARIZE_RACE)
+    summary_expected = pd.DataFrame(data=RACE_SUMMARY_EXPECTED,
+                                    index=SUMMARY_INDEX_EXPECTED)
+    summary, _, _, _ = summarize_positions(results, session="race")
+    pd.testing.assert_frame_equal(summary, summary_expected)
