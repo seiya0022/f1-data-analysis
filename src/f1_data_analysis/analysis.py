@@ -25,8 +25,8 @@ def remove_unfinished_positions(race_results: pd.DataFrame) -> pd.DataFrame:
 
 
 def summarize_positions(
-    results: pd.DataFrame,
-) -> tuple[pd.DataFrame, pd.DataFrame, pd.Index, list[str] | None]:
+    results: pd.DataFrame, session: str
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Index, list[str]]:
     positions = results.pivot(
         columns="driver_id", index=["round", "race_name"], values="position"
     )
@@ -46,7 +46,9 @@ def summarize_positions(
         }
     )
     results = results[results["driver_id"].isin(drivers)]
-    if "gained_position" in results.columns:
+
+    if session == "race":
+        results["gained_position"] = results["grid"] - results["position"]
         gained_position = results.groupby("driver_id")["gained_position"].mean()
         summary["ave_gained_position"] = gained_position
     return summary, positions, drivers, sub_drivers

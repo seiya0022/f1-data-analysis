@@ -65,14 +65,15 @@ def main():
 
     if session == "race":
         results = parsing.parse_race_results(races)
-        results["gained_position"] = results["grid"] - results["position"]
         results = analysis.remove_unfinished_positions(results)
 
     elif session == "qualifying":
         results = parsing.parse_qualifying_results(races)
 
     results = analysis.filter_by_constructors(results, [constructor])
-    summary, positions, drivers, sub_drivers = analysis.summarize_positions(results)
+    summary, positions, drivers, sub_drivers = analysis.summarize_positions(
+        results, session
+    )
     plotting.plot_position(results, season, session, constructor, args.quiet)
     plotting.plot_position_gap(
         positions, session, season, constructor, drivers, args.quiet
